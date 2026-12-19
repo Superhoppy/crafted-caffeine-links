@@ -15,8 +15,11 @@ const FIELDS: Record<string, [string, string, number, boolean][]> = {
   ],
   application: [
     ["name", "Name", 80, true], ["phone", "Phone", 30, true], ["email", "Email", 120, false],
-    ["age16", "16 or older", 5, true], ["location", "Location", 40, true], ["availability", "Availability", 400, true],
-    ["start", "Can start", 40, false], ["experience", "Experience", 2000, false], ["why", "Why Crafted", 2000, false],
+    ["location", "Location", 40, true], ["why", "Why Crafted Caffeine", 2000, true],
+    ["experience", "Work/life experience", 2000, true], ["references", "References", 1000, true],
+    ["schedule", "Ideal schedule", 600, true], ["allshifts", "All shifts incl. weekends", 40, true],
+    ["allshifts_note", "Shift notes", 400, false], ["jobs", "Last 3 jobs / why ended", 2000, false],
+    ["activities", "School activities", 1000, true], ["dob", "Date of birth", 20, false],
   ],
 };
 
@@ -52,7 +55,6 @@ Deno.serve(async (req) => {
     if (req1 && !v) return out(400, { error: "missing", field: k, label });
     if (v) data[k] = v;
   }
-  if (kind === "application" && data.age16 !== "yes") return out(400, { error: "age" });
 
   const ip = (req.headers.get("x-forwarded-for") ?? "").split(",")[0].trim();
   const db = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, { auth: { persistSession: false } });
@@ -69,9 +71,9 @@ Deno.serve(async (req) => {
     const who = data.name || "someone";
     const subject = kind === "note" ? `Private note from ${who} (${data.location})` : `Crew application: ${who} (${data.location})`;
     const text = `${title}\n\n` + rows.map(([l, v]) => `${l}: ${v}`).join("\n") + `\n\nSubmitted on links.craftedcaff.com · #${id}`;
-    const html = `<div style="font-family:Arial,sans-serif;max-width:560px"><h2 style="color:#345487;margin:0 0 12px">${title}</h2>` +
+    const html = `<div style="font-family:Arial,sans-serif;max-width:600px"><h2 style="color:#345487;margin:0 0 12px">${title}</h2>` +
       `<table style="border-collapse:collapse;width:100%">` +
-      rows.map(([l, v]) => `<tr><td style="padding:6px 10px 6px 0;color:#666;vertical-align:top;white-space:nowrap">${esc(l)}</td><td style="padding:6px 0;white-space:pre-wrap">${esc(v)}</td></tr>`).join("") +
+      rows.map(([l, v]) => `<tr><td style="padding:8px 12px 8px 0;color:#666;vertical-align:top;width:34%;border-top:1px solid #eee">${esc(l)}</td><td style="padding:8px 0;white-space:pre-wrap;border-top:1px solid #eee">${esc(v)}</td></tr>`).join("") +
       `</table><p style="color:#999;font-size:12px;margin-top:16px">Submitted on links.craftedcaff.com · #${id}</p></div>`;
     const replyTo = [data.contact, data.email].find((v) => v && emailRe.test(v));
     const payload: any = { sender: FROM, to: TO[kind], subject, text_body: text, html_body: html };

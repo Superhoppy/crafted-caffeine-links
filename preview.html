@@ -416,14 +416,13 @@ footer{text-align:center;padding:26px 20px 30px;color:var(--soft);font-size:14px
 <dialog class="fdlg" id="crewDlg" aria-labelledby="crewTitle">
   <form id="crewForm" novalidate>
     <div class="top"><span class="ic" data-ico="crew"></span><h3 id="crewTitle">Join the Crafted Crew</h3></div>
-    <p class="sub">Love coffee and people? Tell us a little about you and we'll reach out.</p>
+    <p class="sub">Love coffee and people? Fill this out and we'll reach out.</p>
     <label for="cName">Full name</label>
     <input id="cName" name="name" type="text" maxlength="80" autocomplete="name" required>
-    <label for="cPhone">Phone</label>
+    <label for="cPhone">Phone number</label>
     <input id="cPhone" name="phone" type="tel" maxlength="30" autocomplete="tel" required>
-    <label for="cEmail">Email <i>(optional)</i></label>
+    <label for="cEmail">Email address <i>(optional)</i></label>
     <input id="cEmail" name="email" type="email" maxlength="120" autocomplete="email">
-    <label class="check"><input type="checkbox" name="age16" value="yes" required> I'm 16 or older</label>
     <fieldset><legend>Which location?</legend>
       <div class="chips">
         <label><input type="radio" name="location" value="Norton" required><span>Norton</span></label>
@@ -431,21 +430,29 @@ footer{text-align:center;padding:26px 20px 30px;color:var(--soft);font-size:14px
         <label><input type="radio" name="location" value="Either"><span>Either</span></label>
       </div>
     </fieldset>
-    <fieldset><legend>When can you work? <i>(pick all that fit)</i></legend>
+    <label for="cWhy">Why do you want to work for Crafted Caffeine?</label>
+    <textarea id="cWhy" name="why" maxlength="2000" required></textarea>
+    <label for="cExp">What work or life experience will help you as a barista?</label>
+    <textarea id="cExp" name="experience" maxlength="2000" required></textarea>
+    <label for="cRefs">Two professional references with phone numbers <i>(teacher, past employer or mentor, not family or friends)</i></label>
+    <textarea id="cRefs" name="references" maxlength="1000" required placeholder="Name, how you know them, phone"></textarea>
+    <label for="cSched">What does an ideal work schedule look like for you?</label>
+    <textarea id="cSched" name="schedule" maxlength="600" required></textarea>
+    <fieldset><legend>Can you work all shifts, including weekends? <i>(mornings, afternoons and evenings)</i></legend>
       <div class="chips">
-        <label><input type="checkbox" name="availability" value="Weekday mornings"><span>Weekday mornings</span></label>
-        <label><input type="checkbox" name="availability" value="Weekday afternoons"><span>Weekday afternoons</span></label>
-        <label><input type="checkbox" name="availability" value="Weekday evenings"><span>Weekday evenings</span></label>
-        <label><input type="checkbox" name="availability" value="Weekends"><span>Weekends</span></label>
-        <label><input type="checkbox" name="availability" value="Summers only"><span>Summers only</span></label>
+        <label><input type="radio" name="allshifts" value="Yes" required><span>Yes</span></label>
+        <label><input type="radio" name="allshifts" value="Most of them"><span>Most of them</span></label>
+        <label><input type="radio" name="allshifts" value="No"><span>No</span></label>
       </div>
     </fieldset>
-    <label for="cStart">When could you start? <i>(optional)</i></label>
-    <select id="cStart" name="start"><option value="">Choose one</option><option>Right away</option><option>Within 2 weeks</option><option>Within a month</option><option>This summer</option></select>
-    <label for="cExp">Work experience <i>(optional)</i></label>
-    <textarea id="cExp" name="experience" maxlength="2000" placeholder="Jobs, school activities, anything that shows how you work."></textarea>
-    <label for="cWhy">Why Crafted Caffeine? <i>(optional)</i></label>
-    <textarea id="cWhy" name="why" maxlength="2000"></textarea>
+    <label for="cShiftNote">Anything we should know about your availability? <i>(optional)</i></label>
+    <input id="cShiftNote" name="allshifts_note" type="text" maxlength="400">
+    <label for="cJobs">Your three most recent jobs, and why each one ended <i>(if any)</i></label>
+    <textarea id="cJobs" name="jobs" maxlength="2000"></textarea>
+    <label for="cAct">Are you in school activities? Which ones, and how would they affect your schedule?</label>
+    <textarea id="cAct" name="activities" maxlength="1000" required placeholder="If none, just say none."></textarea>
+    <label for="cDob">Date of birth <i>(optional)</i></label>
+    <input id="cDob" name="dob" type="date">
     <div class="hp" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
     <div class="row"><button class="no" type="button" data-close>Cancel</button><button class="go" type="submit">Send application</button></div>
     <p class="msg" aria-live="polite"></p>
@@ -487,8 +494,7 @@ footer{text-align:center;padding:26px 20px 30px;color:var(--soft);font-size:14px
       for (const [k, v] of fd.entries()) body[k] = body[k] ? body[k] + ', ' + v : v;
       // checks
       const bad = [...form.querySelectorAll('[required]')].find(el => el.type === 'radio' ? !form.querySelector('[name="' + el.name + '"]:checked') : el.type === 'checkbox' ? !el.checked : !el.value.trim());
-      if (bad) { m.textContent = kind === 'application' && bad.name === 'age16' ? 'You need to be 16 or older to apply.' : 'Please fill in the parts that aren\'t marked optional.'; (bad.type === 'radio' ? bad : bad).focus(); return; }
-      if (kind === 'application' && !body.availability) { m.textContent = 'Pick at least one time you can work.'; form.querySelector('[name=availability]').focus(); return; }
+      if (bad) { m.textContent = 'Please fill in the parts that aren\'t marked optional.'; bad.focus(); return; }
       go().disabled = true; m.className = 'msg'; m.textContent = 'Sending…';
       try {
         if (live) {
