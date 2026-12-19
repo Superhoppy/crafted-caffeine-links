@@ -343,7 +343,7 @@ footer{text-align:center;padding:26px 20px 30px;color:var(--soft);font-size:14px
 </style>
 <!-- FORMS START: private note + Crafted Crew application (saved by the Supabase edge function "inbox") -->
 <style>
-.fdlg{color-scheme:light;width:min(480px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;border:0;border-radius:18px;padding:0;background:var(--cream);color:#1d2d47;box-shadow:0 20px 50px rgba(0,0,0,.5)}
+.fdlg{color-scheme:light;width:min(480px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;overflow-x:hidden;border:0;border-radius:18px;padding:0;background:var(--cream);color:#1d2d47;box-shadow:0 20px 50px rgba(0,0,0,.5)}
 .fdlg::backdrop{background:rgba(10,18,32,.7)}
 .fdlg form{padding:22px 20px 20px}
 .fdlg .top{display:flex;align-items:center;gap:12px;margin:0 0 6px}
@@ -365,7 +365,7 @@ footer{text-align:center;padding:26px 20px 30px;color:var(--soft);font-size:14px
 .fdlg .chips input:focus-visible+span{outline:3px solid var(--orange);outline-offset:1px}
 .fdlg .check{display:flex;gap:10px;align-items:flex-start;font-weight:700}
 .fdlg .check input{width:22px;height:22px;margin:1px 0 0;accent-color:var(--orange);flex:none}
-.fdlg .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.fdlg .hp{position:absolute;left:0;top:0;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);opacity:0}
 .fdlg .row{display:flex;gap:10px;margin:20px 0 0}
 .fdlg .row button{flex:1;min-height:52px;border-radius:12px;font:800 16px Nunito,system-ui,sans-serif;cursor:pointer}
 .fdlg .row .go{border:2px solid #a9521c;background:var(--orange);color:#1f3557;box-shadow:0 3px 0 #8c4416}
