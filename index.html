@@ -341,6 +341,191 @@ dialog input:focus{outline:3px solid var(--orange);outline-offset:1px}
 <style>
 footer{text-align:center;padding:26px 20px 30px;color:var(--soft);font-size:14px}
 </style>
+<!-- FORMS START: private note + Crafted Crew application (saved by the Supabase edge function "inbox") -->
+<style>
+.fdlg{color-scheme:light;width:min(480px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;overflow-x:hidden;border:0;border-radius:18px;padding:0;background:var(--cream);color:#1d2d47;box-shadow:0 20px 50px rgba(0,0,0,.5)}
+.fdlg::backdrop{background:rgba(10,18,32,.7)}
+.fdlg form{padding:22px 20px 20px}
+.fdlg .top{display:flex;align-items:center;gap:12px;margin:0 0 6px}
+.fdlg .top .ic{flex:none;width:44px;height:44px;border-radius:50%;background:#1d2d47;color:var(--orange);display:grid;place-items:center}
+.fdlg .top .ic svg{width:24px;height:24px}
+.fdlg h3{margin:0;font:700 27px/1.05 Kalam,cursive}
+.fdlg .sub{margin:0 0 6px;font-size:15px;line-height:1.4}
+.fdlg label,.fdlg legend{display:block;font-weight:800;font-size:15px;margin:14px 0 6px;padding:0}
+.fdlg label i,.fdlg legend i{font-style:normal;font-weight:400;color:#6b5f50}
+.fdlg fieldset{border:0;margin:0;padding:0;min-width:0}
+.fdlg input[type=text],.fdlg input[type=tel],.fdlg input[type=email],.fdlg input[type=date],.fdlg select,.fdlg textarea{width:100%;min-height:48px;padding:10px 12px;border:2px solid #b9a688;border-radius:10px;font:16px Nunito,system-ui,sans-serif;background:#fff;color:#1d2d47}
+.fdlg textarea{min-height:120px;resize:vertical;line-height:1.4}
+.fdlg :is(input,select,textarea):focus{outline:3px solid var(--orange);outline-offset:1px}
+.fdlg .chips{display:flex;flex-wrap:wrap;gap:8px}
+.fdlg .chips label{margin:0;font-weight:700}
+.fdlg .chips input{position:absolute;opacity:0;pointer-events:none}
+.fdlg .chips span{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border:2px solid #b9a688;border-radius:999px;background:#fff;cursor:pointer}
+.fdlg .chips input:checked+span{background:#1d2d47;border-color:#1d2d47;color:#fff}
+.fdlg .chips input:focus-visible+span{outline:3px solid var(--orange);outline-offset:1px}
+.fdlg .check{display:flex;gap:10px;align-items:flex-start;font-weight:700}
+.fdlg .check input{width:22px;height:22px;margin:1px 0 0;accent-color:var(--orange);flex:none}
+.fdlg .hp{position:absolute;left:0;top:0;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);opacity:0}
+.fdlg .row{display:flex;gap:10px;margin:20px 0 0}
+.fdlg .row button{flex:1;min-height:52px;border-radius:12px;font:800 16px Nunito,system-ui,sans-serif;cursor:pointer}
+.fdlg .row .go{border:2px solid #a9521c;background:var(--orange);color:#1f3557;box-shadow:0 3px 0 #8c4416}
+.fdlg .row .go:disabled{opacity:.55;cursor:default}
+.fdlg .row .no{border:2px solid #b9a688;background:transparent;color:#1d2d47}
+.fdlg .msg{margin:12px 0 0;font-weight:800;min-height:1.4em}
+.fdlg .msg.err{color:#a2321a}
+.fdlg .fine{margin:10px 0 0;font-size:12px;color:#5b5145}
+.fdlg .done{padding:34px 22px 26px;text-align:center}
+.fdlg .done svg{width:64px;height:64px;color:var(--orange);animation:spin 8s linear infinite}
+.fdlg .done h3{margin:10px 0 6px}
+.fdlg .done p{margin:0 0 18px;font-size:16px;line-height:1.45}
+.fdlg .done button{min-height:50px;padding:0 28px;border-radius:12px;border:2px solid #a9521c;background:var(--orange);color:#1f3557;font:800 16px Nunito,system-ui,sans-serif;cursor:pointer}
+</style>
+
+<dialog class="fdlg" id="noteDlg" aria-labelledby="noteTitle">
+  <form id="noteForm" novalidate>
+    <div class="top"><span class="ic" data-ico="note"></span><h3 id="noteTitle">Leave us a note</h3></div>
+    <p class="sub">Questions, ideas, or something we could do better? This goes straight to the owners, never online. Leave a way to reach you and we'll get back to you.</p>
+    <label for="nName">Your name <i>(optional)</i></label>
+    <input id="nName" name="name" type="text" maxlength="80" autocomplete="name">
+    <label for="nContact">Phone or email so we can reach you</label>
+    <input id="nContact" name="contact" type="text" maxlength="120" autocomplete="email" required>
+    <fieldset><legend>Which location?</legend>
+      <div class="chips">
+        <label><input type="radio" name="location" value="Norton" required><span>Norton</span></label>
+        <label><input type="radio" name="location" value="Long Island"><span>Long Island</span></label>
+      </div>
+    </fieldset>
+    <label for="nDate">Date of your visit <i>(optional)</i></label>
+    <input id="nDate" name="date" type="date">
+    <fieldset><legend>Time of day <i>(optional)</i></legend>
+      <div class="chips">
+        <label><input type="radio" name="time" value="Morning"><span>Morning</span></label>
+        <label><input type="radio" name="time" value="Mid day"><span>Mid day</span></label>
+        <label><input type="radio" name="time" value="Evening"><span>Evening</span></label>
+      </div>
+    </fieldset>
+    <label for="nMsg">What would you like us to know?</label>
+    <textarea id="nMsg" name="message" maxlength="3000" required placeholder="Feedback only makes us better."></textarea>
+    <div class="hp" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
+    <div class="row"><button class="no" type="button" data-close>Cancel</button><button class="go" type="submit">Send privately</button></div>
+    <p class="msg" aria-live="polite"></p>
+    <p class="fine">Only the owners see this. We never post it or share your contact info.</p>
+  </form>
+</dialog>
+
+<dialog class="fdlg" id="crewDlg" aria-labelledby="crewTitle">
+  <form id="crewForm" novalidate>
+    <div class="top"><span class="ic" data-ico="crew"></span><h3 id="crewTitle">Join the Crafted Crew</h3></div>
+    <p class="sub">Love coffee and people? Fill this out and we'll reach out.</p>
+    <label for="cName">Full name</label>
+    <input id="cName" name="name" type="text" maxlength="80" autocomplete="name" required>
+    <label for="cPhone">Phone number</label>
+    <input id="cPhone" name="phone" type="tel" maxlength="30" autocomplete="tel" required>
+    <label for="cEmail">Email address <i>(optional)</i></label>
+    <input id="cEmail" name="email" type="email" maxlength="120" autocomplete="email">
+    <fieldset><legend>Which location?</legend>
+      <div class="chips">
+        <label><input type="radio" name="location" value="Norton" required><span>Norton</span></label>
+        <label><input type="radio" name="location" value="Long Island"><span>Long Island</span></label>
+        <label><input type="radio" name="location" value="Either"><span>Either</span></label>
+      </div>
+    </fieldset>
+    <label for="cWhy">Why do you want to work for Crafted Caffeine?</label>
+    <textarea id="cWhy" name="why" maxlength="2000" required></textarea>
+    <label for="cExp">What work or life experience will help you as a barista?</label>
+    <textarea id="cExp" name="experience" maxlength="2000" required></textarea>
+    <label for="cRefs">Two professional references with phone numbers <i>(teacher, past employer or mentor, not family or friends)</i></label>
+    <textarea id="cRefs" name="references" maxlength="1000" required placeholder="Name, how you know them, phone"></textarea>
+    <label for="cSched">What does an ideal work schedule look like for you?</label>
+    <textarea id="cSched" name="schedule" maxlength="600" required></textarea>
+    <fieldset><legend>Can you work all shifts, including weekends? <i>(mornings, afternoons and evenings)</i></legend>
+      <div class="chips">
+        <label><input type="radio" name="allshifts" value="Yes" required><span>Yes</span></label>
+        <label><input type="radio" name="allshifts" value="Most of them"><span>Most of them</span></label>
+        <label><input type="radio" name="allshifts" value="No"><span>No</span></label>
+      </div>
+    </fieldset>
+    <label for="cShiftNote">Anything we should know about your availability? <i>(optional)</i></label>
+    <input id="cShiftNote" name="allshifts_note" type="text" maxlength="400">
+    <label for="cJobs">Your three most recent jobs, and why each one ended <i>(if any)</i></label>
+    <textarea id="cJobs" name="jobs" maxlength="2000"></textarea>
+    <label for="cAct">Are you in school activities? Which ones, and how would they affect your schedule?</label>
+    <textarea id="cAct" name="activities" maxlength="1000" required placeholder="If none, just say none."></textarea>
+    <label for="cDob">Date of birth <i>(optional)</i></label>
+    <input id="cDob" name="dob" type="date">
+    <div class="hp" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
+    <div class="row"><button class="no" type="button" data-close>Cancel</button><button class="go" type="submit">Send application</button></div>
+    <p class="msg" aria-live="polite"></p>
+    <p class="fine">Your application goes only to the owners.</p>
+  </form>
+</dialog>
+
+<script>
+{
+  const FN = 'https://zkuyjgobkdwieargupus.supabase.co/functions/v1/inbox';
+  const KEY = 'sb_publishable_OojzZ0gXg6fpmLgczVnGwQ_Uc9-THW8';
+  const live = /(^|\.)craftedcaff\.com$|\.github\.io$|^localhost$/.test(location.hostname);
+  const ICO = {
+    note:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 5h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-4.5 3.5V19H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2zm3 4v2h10V9H7zm0 4v2h7v-2H7z"/></svg>',
+    crew:'<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="8" cy="7.5" r="3.2"/><circle cx="16.5" cy="8.5" r="2.6"/><path d="M1.8 19.5c0-3.6 2.8-6.3 6.2-6.3s6.2 2.7 6.2 6.3zM15.2 19.5c0-2-.6-3.8-1.7-5.1a5 5 0 0 1 8.7 3.6v1.5z"/></svg>'
+  };
+  document.querySelectorAll('.fdlg [data-ico]').forEach(el => el.innerHTML = ICO[el.dataset.ico]);
+  const gearDone = '<svg viewBox="-50 -50 100 100" aria-hidden="true"><use href="#gMed" fill="currentColor"/></svg>';
+  const DONE = {
+    note: ['Thanks for telling us', "Your note went straight to the owners. If you left a way to reach you, we'll be in touch soon."],
+    application: ['Application sent!', "Thanks for wanting to join the Crafted Crew. We'll reach out if it's a fit."]
+  };
+
+  function setup(dlgId, formId, kind) {
+    const dlg = document.getElementById(dlgId), form = document.getElementById(formId);
+    const original = form.innerHTML;
+    const msg = () => form.querySelector('.msg');
+    const go = () => form.querySelector('.go');
+    function reset() { form.innerHTML = original; form.querySelectorAll('[data-ico]').forEach(el => el.innerHTML = ICO[el.dataset.ico]); }
+    dlg.addEventListener('click', e => {
+      if (e.target === dlg || e.target.closest('[data-close]')) dlg.close();
+    });
+    dlg.addEventListener('close', () => { if (form.dataset.sent) { delete form.dataset.sent; reset(); } if (location.hash) history.replaceState(null, '', location.pathname + location.search); });
+    form.addEventListener('submit', async e => {
+      e.preventDefault();
+      const m = msg(); m.className = 'msg err'; m.textContent = '';
+      const fd = new FormData(form);
+      const body = { kind };
+      for (const [k, v] of fd.entries()) body[k] = body[k] ? body[k] + ', ' + v : v;
+      // checks
+      const bad = [...form.querySelectorAll('[required]')].find(el => el.type === 'radio' ? !form.querySelector('[name="' + el.name + '"]:checked') : el.type === 'checkbox' ? !el.checked : !el.value.trim());
+      if (bad) { m.textContent = 'Please fill in the parts that aren\'t marked optional.'; bad.focus(); return; }
+      go().disabled = true; m.className = 'msg'; m.textContent = 'Sending…';
+      try {
+        if (live) {
+          const r = await fetch(FN, { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: KEY }, body: JSON.stringify(body) });
+          if (r.status === 429) throw new Error('limit');
+          if (!r.ok) throw new Error('x');
+        } else { await new Promise(r => setTimeout(r, 700)); }
+        const [h, p] = DONE[kind];
+        form.dataset.sent = '1';
+        form.innerHTML = '<div class="done">' + gearDone + '<h3>' + h + '</h3><p>' + p + (live ? '' : '<br><b>(Preview: nothing was sent.)</b>') + '</p><button type="button" data-close>Close</button></div>';
+      } catch (err) {
+        go().disabled = false; m.className = 'msg err';
+        m.textContent = err.message === 'limit' ? 'Looks like we\'ve already got a few from you today. Please tell us at the window!' : 'That didn\'t send. Check your connection and try again.';
+      }
+    });
+    return dlg;
+  }
+  const dlgs = { note: setup('noteDlg', 'noteForm', 'note'), crew: setup('crewDlg', 'crewForm', 'application') };
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href="#note"],a[href="#crew"]');
+    if (!a) return;
+    e.preventDefault();
+    dlgs[a.getAttribute('href').slice(1)].showModal();
+  });
+  // links.craftedcaff.com/#crew or /#note opens a form directly (handy for hiring posts)
+  const h = location.hash.slice(1);
+  if (dlgs[h]) dlgs[h].showModal();
+}
+</script>
+<!-- FORMS END -->
+
 <footer>© Crafted Caffeine · Norton, KS</footer>
 
 <script>
@@ -348,6 +533,7 @@ footer{text-align:center;padding:26px 20px 30px;color:var(--soft);font-size:14px
   const ico = {
     cup:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 9h13v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM17 11h1.5a2.5 2.5 0 0 1 0 5H17M8 3v3M12 3v3"/></svg>',
     note:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 5h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-4.5 3.5V19H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2zm3 4v2h10V9H7zm0 4v2h7v-2H7z"/></svg>',
+    crew:'<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="8" cy="7.5" r="3.2"/><circle cx="16.5" cy="8.5" r="2.6"/><path d="M1.8 19.5c0-3.6 2.8-6.3 6.2-6.3s6.2 2.7 6.2 6.3zM15.2 19.5c0-2-.6-3.8-1.7-5.1a5 5 0 0 1 8.7 3.6v1.5z"/></svg>',
     star:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 6 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.5l1.3-6.6L2.5 9.3l6.6-.8z"/></svg>',
     fb:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v2H7v4h3v8h4v-8h3l1-4h-4V8.5c0-.3.2-.5.5-.5z"/></svg>',
     ig:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>',
@@ -357,7 +543,8 @@ footer{text-align:center;padding:26px 20px 30px;color:var(--soft);font-size:14px
   const links = [
     {t:'Order ahead on our app', s:'Skip the wait at the window', url:'https://shop.joe.coffee/company/crafted-caffeine', i:'cup', hero:true},
     {t:'Leave us a Google review', s:'It helps a small shop a ton', url:'https://g.page/r/CYYCNmRjPO22EAE/review', i:'star'},
-    {t:'Leave us a note in private', s:'Straight to the owners. We\'ll get back to you', url:'https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=AMAQwJntJkW1hye1JydReSGIwWmJN0dBpVFJI7gK5H1UQ1NIRjdGMlVVQllaSjdFRkMzN0tWRFZCSi4u', i:'note'}
+    {t:'Leave us a note in private', s:'Straight to the owners. We\'ll get back to you', url:'#note', i:'note'},
+    {t:'Join the Crafted Crew', s:'Application', url:'#crew', i:'crew'}
   ];
   const social = [
     {t:'Facebook', url:'https://www.facebook.com/profile.php?id=61575796634933', i:'fb'},
@@ -382,7 +569,7 @@ footer{text-align:center;padding:26px 20px 30px;color:var(--soft);font-size:14px
   ];
   const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   document.getElementById('links').innerHTML = links.map(l =>
-    '<li><a href="' + esc(l.url) + '" target="_blank" rel="noopener"' + (l.hero ? ' class="hero"' : '') + '><span class="ic">' + ico[l.i] + '</span><span>' + esc(l.t) + '<small>' + esc(l.s) + '</small></span></a></li>').join('');
+    '<li><a href="' + esc(l.url) + '"' + (l.url[0] === '#' ? '' : ' target="_blank" rel="noopener"') + (l.hero ? ' class="hero"' : '') + '><span class="ic">' + ico[l.i] + '</span><span>' + esc(l.t) + '<small>' + esc(l.s) + '</small></span></a></li>').join('');
   document.getElementById('social').innerHTML = social.map(l =>
     '<li><a href="' + esc(l.url) + '" target="_blank" rel="noopener" aria-label="' + esc(l.t) + '"><span class="gear">' + gear + '</span><span class="in">' + ico[l.i] + '</span></a></li>').join('');
   const one = photos.map(([f,a]) => '<figure><img src="img/' + f + '.jpg" alt="' + esc(a) + '" loading="lazy" width="156" height="156"></figure>').join('');
